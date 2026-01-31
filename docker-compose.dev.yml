@@ -1,0 +1,18 @@
+version: '3'
+
+services:
+  portfolio-dev:
+    container_name: pannathon-portfolio-dev
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: deps # Use the deps stage or a specifically created dev stage
+    volumes:
+      - .:/app
+      - /app/node_modules
+      - /app/.next
+    ports:
+      - "3001:3000"
+    environment:
+      - NODE_ENV=development
+    command: npm run dev

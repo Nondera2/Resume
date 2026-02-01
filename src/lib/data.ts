@@ -1,5 +1,14 @@
 import { Github, Linkedin, Mail, FileText } from "lucide-react";
 
+export const navLinks = [
+    { name: "About", href: "#about" },
+    { name: "Education", href: "#education" },
+    { name: "Experience", href: "#experience" },
+    { name: "Skills", href: "#skills" },
+    { name: "Activities", href: "#activities" },
+];
+
+
 export const personalData = {
     name: "Pannathon Samapong",
     role: "Economics & Investment Student",

@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { navLinks } from "@/lib/data";
 
 const Navbar = () => {
     const [isOpen, setIsOpen] = useState(false);
@@ -21,14 +22,6 @@ const Navbar = () => {
         return () => window.removeEventListener("scroll", handleScroll);
     }, []);
 
-    const navLinks = [
-        { name: "About", href: "#about" },
-        { name: "Education", href: "#education" },
-        { name: "Experience", href: "#experience" },
-        { name: "Skills", href: "#skills" },
-        { name: "Activities", href: "#activities" },
-    ];
-
     return (
         <nav
             className={cn(
@@ -45,19 +38,6 @@ const Navbar = () => {
                 >
                     Pannathon<span className="text-blue-600">.</span>
                 </Link>
-
-                {/* Desktop Menu */}
-                <div className="hidden md:flex space-x-8">
-                    {navLinks.map((link) => (
-                        <Link
-                            key={link.name}
-                            href={link.href}
-                            className="text-sm font-medium text-slate-600 hover:text-blue-600 dark:text-slate-300 dark:hover:text-blue-400 transition-colors"
-                        >
-                            {link.name}
-                        </Link>
-                    ))}
-                </div>
 
                 {/* Mobile Menu Button */}
                 <button

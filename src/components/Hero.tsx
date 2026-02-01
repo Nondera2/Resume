@@ -1,9 +1,9 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowRight, TrendingUp, Code, Calculator } from "lucide-react";
+import { TrendingUp, Code, Calculator } from "lucide-react";
 import Link from "next/link";
-import { personalData } from "@/lib/data";
+import { personalData, navLinks } from "@/lib/data";
 
 const Hero = () => {
     return (
@@ -38,16 +38,24 @@ const Hero = () => {
                         Leveraging AI and data-driven insights to make smarter investment decisions.
                     </p>
 
-                    <div className="flex flex-col sm:flex-row justify-center gap-4">
-                        <Link
-                            href="#contact"
-                            className="px-8 py-3 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-medium transition-all shadow-lg hover:shadow-blue-500/25 flex items-center justify-center gap-2"
-                        >
-                            Get in Touch <ArrowRight size={18} />
-                        </Link>
+                    <div className="flex flex-col items-center gap-6">
+                        {/* Navigation Links moved here */}
+                        <div className="flex flex-wrap justify-center gap-3 md:gap-4">
+                            {navLinks.map((link) => (
+                                <Link
+                                    key={link.name}
+                                    href={link.href}
+                                    className="px-5 py-2 rounded-full border border-slate-200 dark:border-slate-700 bg-white/50 dark:bg-slate-900/50 hover:bg-white dark:hover:bg-slate-800 hover:border-blue-400 dark:hover:border-blue-500 text-slate-600 dark:text-slate-300 transition-all text-sm font-medium shadow-sm hover:shadow-md"
+                                >
+                                    {link.name}
+                                </Link>
+                            ))}
+                        </div>
+
+                        {/* View Profile Button */}
                         <Link
                             href="#about"
-                            className="px-8 py-3 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-blue-300 dark:hover:border-blue-700 text-slate-700 dark:text-slate-300 transition-all font-medium flex items-center justify-center"
+                            className="px-8 py-3 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-medium transition-all shadow-lg hover:shadow-blue-500/25 inline-flex items-center justify-center mt-2"
                         >
                             View Profile
                         </Link>
